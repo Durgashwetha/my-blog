@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>my-blog</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="logo">✦</div>
+        <div>
+          <h1 class="site-title">my-blog</h1>
+          <p class="site-sub">Tiny stories • quick notes • thoughts</p>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="openCreate" class="btn btn-primary">New Post</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main">
+    <section class="stats">
+      <div id="count" class="stat-card">0 Posts</div>
+      <div class="stat-card">Fast • Simple • Local</div>
+    </section>
+
+    <section>
+      <h2 class="section-title">Latest posts</h2>
+      <div id="posts" class="posts-grid" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">Built with Node • Express • MongoDB — <small>Local demo</small></div>
+  </footer>
+
+  <!-- Modal -->
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button id="closeModal" class="modal-close" aria-label="Close modal">✕</button>
+      <h3 id="modalTitle">Create Post</h3>
+
+      <label class="field">
+        <span>Title</span>
+        <input id="title" type="text" placeholder="Post title" />
+      </label>
+
+      <label class="field">
+        <span>Content</span>
+        <textarea id="content" rows="6" placeholder="Write something..."></textarea>
+      </label>
+
+      <label class="field">
+        <span>Image URL (optional)</span>
+        <input id="imageUrl" type="url" placeholder="https://example.com/photo.jpg" />
+      </label>
+
+      <div class="modal-actions">
+        <button id="submitPost" class="btn btn-primary">Save</button>
+        <button id="cancel" class="btn btn-ghost">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
